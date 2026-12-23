@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>暖爪學堂｜台灣動物保護知識網</title>
+  <meta name="description" content="彙整台灣動物保護法規、犬貓照護、野生動物保育與領養資訊的互動知識平台，附設高互動管理者資料分析儀表板。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <!-- Emergency / Announcement Top Bar -->
+  <div id="announcementBar" class="announcement-bar">
+    <div class="container announcement-inner">
+      <div class="announcement-text">
+        <span class="pulse-dot"></span>
+        <span id="announcementMessage">動保緊急通報專線 <strong>1959</strong> 全台 24 小時免費服務｜遇到受傷野生動物請保持距離、勿隨意餵食。</span>
+      </div>
+      <a href="#/report" class="announcement-link">立即線上通報 →</a>
+    </div>
+  </div>
+
+  <!-- Public Site Header -->
+  <header id="publicHeader" class="site-header">
+    <div class="container header-inner">
+      <a href="#/" class="brand" aria-label="暖爪學堂首頁">
+        <div class="brand-mark">
+          <i data-lucide="paw-print"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">暖爪學堂</span>
+          <span class="brand-sub">台灣動物保護知識網</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="主導覽">
+        <a href="#/" data-route="home" class="nav-link active">首頁</a>
+        <a href="#/knowledge" data-route="knowledge" class="nav-link">動保知識庫</a>
+        <a href="#/adopt" data-route="adopt" class="nav-link">認養專區</a>
+        <a href="#/quiz" data-route="quiz" class="nav-link">動保測驗</a>
+        <a href="#/report" data-route="report" class="nav-link">通報與協尋</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="bookmarkDrawerBtn" class="icon-btn" title="我的收藏文章" aria-label="我的收藏">
+          <i data-lucide="bookmark"></i>
+          <span id="bookmarkCountBadge" class="mini-badge hidden">0</span>
+        </button>
+        <a href="#/admin" class="btn btn-admin" data-route="admin">
+          <i data-lucide="layout-dashboard"></i>
+          <span>後台管理</span>
+        </a>
+        <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="開啟選單">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Mount -->
+  <main id="appRoot"></main>
+
+  <!-- Public Footer -->
+  <footer id="publicFooter" class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <div class="brand-mark light">
+            <i data-lucide="paw-print"></i>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">暖爪學堂</span>
+            <span class="brand-sub">台灣動物保護知識網</span>
+          </div>
+        </div>
+        <p class="footer-desc">致力於推廣正確的動物保護觀念、台灣本土野生動物保育知識與負責任的伴侶動物照護。讓每一雙望向我們的眼睛，都能被溫柔以待。</p>
+        <div class="hotline-card">
+          <i data-lucide="phone-call"></i>
+          <div>
+            <small>農業部全國動物保護專線</small>
+            <strong>1959（免付費・24 小時）</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>知識導覽</h4>
+        <a href="#/knowledge" data-cat-link="法規與權益">動保法規與權益</a>
+        <a href="#/knowledge" data-cat-link="照護與健康">犬貓照護與醫療</a>
+        <a href="#/knowledge" data-cat-link="野生動物保育">台灣野生動物保育</a>
+        <a href="#/knowledge" data-cat-link="領養與認養">負責任認養指南</a>
+        <a href="#/knowledge" data-cat-link="志工與行動">志工參與與公民行動</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>平台服務</h4>
+        <a href="#/adopt">公立收容認養專區</a>
+        <a href="#/quiz">互動知識自我測驗</a>
+        <a href="#/report">線上動保通報表單</a>
+        <a href="#/admin">管理者數據儀表板</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>重要資源</h4>
+        <p class="footer-note">本網站展示用之動保案件、瀏覽數據與認養資料皆為教學示範與模擬分析資料，互動變更將即時儲存於瀏覽器本機（LocalStorage），並同步反映至後台儀表板。</p>
+        <p class="footer-note photo-credit">野生動物影像來源：iNaturalist 研究級開源攝影社群；犬貓影像來源：Dog CEO / TheCatAPI 公開真實圖庫。</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 暖爪學堂｜台灣動物保護知識網</span>
+      <span>以尊重生命為核心・打造友善共好社會</span>
+    </div>
+  </footer>
+
+  <!-- Bookmark Drawer -->
+  <div id="bookmarkDrawer" class="drawer hidden" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3><i data-lucide="bookmark"></i> 我的收藏文章</h3>
+        <button class="icon-btn" data-close-drawer aria-label="關閉"><i data-lucide="x"></i></button>
+      </div>
+      <div id="bookmarkDrawerBody" class="drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- Global Modal (Article Reader / Adoption Inquiry / Admin Edit) -->
+  <div id="globalModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" id="globalModalDialog">
+      <button class="modal-close" data-close-modal aria-label="關閉視窗"><i data-lucide="x"></i></button>
+      <div id="globalModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- App Scripts -->
+  <script src="js/data.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/admin.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
